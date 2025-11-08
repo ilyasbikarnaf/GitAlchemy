@@ -1,11 +1,11 @@
-import { Button } from "@/components/ui/button";
+import PotionsGrid from "@/components/potions/PotionsGrid";
 import { fetchPotions } from "@/lib/github";
 
 export default async function Home() {
-  const potions = (await fetchPotions()).items[0];
+  const potions = await fetchPotions();
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <main className="container mx-auto px-4 py-8">
       <div className="max-w-3xl mx-auto text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-linear-to-r from-magic-light-purple via-magic-purple to-magic-pink">
           Open Source Spirit Shop
@@ -15,9 +15,9 @@ export default async function Home() {
           tools
         </p>
       </div>
-      {/* <Button>Mystery Potion</Button> */}
-
-      {JSON.stringify(potions, null, 2)}
-    </div>
+      <div className="mt-8 ">
+        <PotionsGrid potions={potions} />
+      </div>
+    </main>
   );
 }
