@@ -161,7 +161,7 @@ export default function PotionInfo({ potion }: PotionInfoProps) {
                 <div className="flex ">
                   {Array.from({ length: potency }).map((_, idx) => {
                     return (
-                      <span key={idx}>
+                      <span key={idx} className="text-yellow-400">
                         <Star fill="currentColor" />
                       </span>
                     );
