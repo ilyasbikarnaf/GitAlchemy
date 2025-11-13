@@ -96,6 +96,13 @@ export async function fetchRandomTrendingPotion() {
 
     return transformRepoToPotion(data.items[randomIdx], 1);
   } catch (error) {
+    if (
+      error instanceof Error &&
+      "digest" in error &&
+      error.digest === "DYNAMIC_SERVER_USAGE"
+    ) {
+      throw error;
+    }
     console.error("Failed to fetch potions", (error as Error).message);
     return null;
   }
