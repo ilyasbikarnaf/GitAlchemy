@@ -5,12 +5,13 @@ import { PackageIcon, StarIcon } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { PotionType } from "@/types/github";
 import Link from "next/link";
+import { PotionHeader, PotionStats } from "./PotionCommon";
 
 export default function PotionsCard({
   name,
   description,
   topics,
-  owner: { login, avatar_url },
+  owner,
   magicalType,
   potionEffect,
   stargazers_count,
@@ -26,23 +27,7 @@ export default function PotionsCard({
           {getMagicalType(magicalType)}
         </div>
         <CardHeader className="p-6 pb-0">
-          <div className="flex items-center mb-2">
-            <div className="w-10 h-10 rounded-full flex items-center justify-center mr-3 bg-secondary/50">
-              <div className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-purple-500/20">
-                <Image
-                  src={avatar_url}
-                  fill
-                  alt={login}
-                  className="object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="">
-              <h3 className="font-bold text-lg">{name}</h3>
-              <p className="text-xs text-muted-foreground">{login}</p>
-            </div>
-          </div>
+          <PotionHeader name={name} owner={owner} />
         </CardHeader>
 
         <CardContent className="p-6 pt-3">
@@ -54,20 +39,13 @@ export default function PotionsCard({
               <span>✨</span> Effect: {potionEffect}
             </p>
 
-            <div className="flex items-center justify-between text-xs text-muted-foregrounds">
-              <div className="flex gap-1 items-center">
-                <StarIcon className="w-3.5 h-3.5 text-yellow-400" />
-                <span>{formatNumber(stargazers_count)}</span>
-              </div>
-
-              <div className="flex gap-1 items-center">
-                <PackageIcon className="w-3.5 h-3.5 text-blue-400" />
-
-                <span>{formatNumber(forks_count)}</span>
-              </div>
-            </div>
+            <PotionStats
+              stars={stargazers_count}
+              forks={forks_count}
+              classNames="text-xs text-muted-foreground items-center"
+            />
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 ">
             {topics.map((topic, idx) => (
               <Badge
                 key={idx}

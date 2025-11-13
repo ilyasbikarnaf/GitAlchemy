@@ -1,3 +1,4 @@
+import PotionInfo from "@/components/potions/PotionInfo";
 import { fetchPotion, fetchPotions } from "@/lib/github";
 import { PotionType } from "@/types/github";
 
@@ -24,5 +25,9 @@ export default async function PotionPage({
 
   const potion = await fetchPotion(owner, repo);
 
-  return <div>{JSON.stringify(potion, null, 2)}</div>;
+  if (!potion) {
+    notFound();
+  }
+
+  return <PotionInfo potion={potion} />;
 }
