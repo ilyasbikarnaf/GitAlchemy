@@ -43,6 +43,7 @@ export async function fetchPotions() {
     );
   } catch (error) {
     console.error("Failed to fetch potions", (error as Error).message);
+    return null;
   }
 }
 

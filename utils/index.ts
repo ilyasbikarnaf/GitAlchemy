@@ -11,3 +11,7 @@ export const formatNumber = (num: number): string => {
     return `${(num / 1000).toFixed(1)}K`;
   } else return num.toString();
 };
+
+const isDev = process.env.NODE_ENV === "development";
+
+export const ORIGIN_URL = isDev ? "http://localhost:3000" : "";
