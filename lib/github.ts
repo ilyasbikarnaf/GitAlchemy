@@ -1,4 +1,4 @@
-import { GithubRepo, MagicalType, PotionType } from "@/types/github";
+import { GithubRepo, MagicalType } from "@/types/github";
 import { MAGICAL_TYPES } from "@/utils/constants";
 
 const GITHUB_API_URL = "https://api.github.com";
@@ -19,6 +19,8 @@ const transformRepoToPotion = (repo: GithubRepo, index: number) => ({
 });
 
 export async function fetchPotions() {
+  if (!GITHUB_API_URL) return null;
+
   const url = `${GITHUB_API_URL}/search/repositories?q=topic:javascript+stars:>5000&sort=stars&order=desc`;
 
   const github_token = process.env.GITHUB_TOKEN;
@@ -39,7 +41,7 @@ export async function fetchPotions() {
     const data = await response.json();
 
     return data.items.map((potion: GithubRepo, idx: number) =>
-      transformRepoToPotion(potion, idx)
+      transformRepoToPotion(potion, idx),
     );
   } catch (error) {
     console.error("Failed to fetch potions", (error as Error).message);
@@ -48,8 +50,13 @@ export async function fetchPotions() {
 }
 
 export async function fetchPotion(owner: string, repo: string) {
-  const url = `${GITHUB_API_URL}/repos/${owner}/${repo}`;
+  // 1. ADD THIS GUARD: If either is missing, return null immediately
+  if (!owner || !repo || owner === "undefined" || repo === "undefined") {
+    console.error("fetchPotion called with missing owner or repo");
+    return null;
+  }
 
+  const url = `${GITHUB_API_URL}/repos/${owner}/${repo}`;
   const github_token = process.env.GITHUB_TOKEN;
 
   const headers = {
@@ -60,16 +67,24 @@ export async function fetchPotion(owner: string, repo: string) {
   };
 
   try {
-    const response = await fetch(url, { next: { revalidate: 3600 }, headers });
+    const response = await fetch(url, {
+      next: { revalidate: 3600 },
+      headers,
+    });
+
     if (!response.ok) {
-      throw new Error(`Failed to fetch potions`);
+      // Avoid throwing generic errors during build if possible
+      return null;
     }
 
     const data = await response.json();
 
+    // 2. Extra safety: Ensure data has topics before transforming
+    if (!data || !data.full_name) return null;
+
     return transformRepoToPotion(data, 0);
   } catch (error) {
-    console.error("Failed to fetch potions", (error as Error).message);
+    console.error("Failed to fetch potion", (error as Error).message);
     return null;
   }
 }

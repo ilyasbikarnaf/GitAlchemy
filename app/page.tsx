@@ -2,7 +2,6 @@ import PotionFilters from "@/components/potions/PotionFilters";
 import PotionsGrid from "@/components/potions/PotionsGrid";
 import { fetchPotions } from "@/lib/github";
 import { PotionType } from "@/types/github";
-import { notFound } from "next/navigation";
 
 interface PageType {
   searchParams: Promise<{ type: string }>;

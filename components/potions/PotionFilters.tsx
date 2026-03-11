@@ -5,7 +5,7 @@ import Link from "next/link";
 export default function PotionFilters() {
   return (
     <div className="flex flex-wrap gap-4">
-      {MAGICAL_TYPES.map(({ id, value, label, icon }) => {
+      {MAGICAL_TYPES.map(({ id, label, icon }) => {
         return (
           <Link
             key={id}
@@ -15,10 +15,10 @@ export default function PotionFilters() {
               id == "fire"
                 ? "from-element-fire/20"
                 : id === "ice"
-                ? "from-element-ice/20"
-                : id === "electric"
-                ? "from-element-electric/20"
-                : "from-magic-purple/20"
+                  ? "from-element-ice/20"
+                  : id === "electric"
+                    ? "from-element-electric/20"
+                    : "from-magic-purple/20",
             )}
           >
             {icon}

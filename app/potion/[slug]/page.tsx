@@ -1,16 +1,7 @@
 import PotionInfo from "@/components/potions/PotionInfo";
-import { fetchPotion, fetchPotions } from "@/lib/github";
-import { PotionType } from "@/types/github";
+import { fetchPotion } from "@/lib/github";
 
 import { notFound } from "next/navigation";
-
-export async function generateStaticParams() {
-  const potions = (await fetchPotions()).slice(0, 5) as PotionType[];
-
-  return potions.map((potion) => ({
-    slug: potion.full_name.replace("/", "__"),
-  }));
-}
 
 export default async function PotionPage({
   params,

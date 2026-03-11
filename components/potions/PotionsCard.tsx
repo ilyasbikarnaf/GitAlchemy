@@ -1,7 +1,5 @@
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
-import Image from "next/image";
-import { formatNumber, getMagicalType } from "@/utils";
-import { PackageIcon, StarIcon } from "lucide-react";
+import { getMagicalType } from "@/utils";
 import { Badge } from "../ui/badge";
 import { PotionType } from "@/types/github";
 import Link from "next/link";
